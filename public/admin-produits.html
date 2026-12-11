@@ -440,7 +440,7 @@ label.field .hint{font:.73rem/1.3 "DM Sans",sans-serif;font-weight:400;color:#8a
             <span class="hint">Courte ligne affichée au-dessus du titre dans la fiche</span>
           </label>
           <label class="field" style="margin-top:.7rem">Numéro WhatsApp
-            <input name="whatsapp" value="212614152686">
+            <input name="whatsapp" value="212661181618">
           </label>
         </div>
 
@@ -2488,7 +2488,7 @@ async function quickSubmit() {
   // 2) Repli : l'ancienne fiche minimale (titre + PDF joint), pour ne jamais rester bloqué.
   qlog.textContent = 'Création du voyage…';
 
-  var product = { title: title, tag: tag, price: 'Sur devis', intro: [], highlights: [], whatsapp: '212614152686' };
+  var product = { title: title, tag: tag, price: 'Sur devis', intro: [], highlights: [], whatsapp: '212661181618' };
   // Un Word n'est pas une brochure à télécharger pour les clients : gardé comme source.
   if (isWordType(quickFileType(quickPdfFile))) product.sourceUrl = pdfUrl; else product.pdfUrl = pdfUrl;
   try {
@@ -2564,7 +2564,7 @@ function editProduct(slug) {
   f.duration.value = v.duration || '';
   f.pricePrefix.value = v.pricePrefix || '';
   f.eyebrow.value = v.eyebrow || '';
-  f.whatsapp.value = v.whatsapp || '212614152686';
+  f.whatsapp.value = v.whatsapp || '212661181618';
   f.intro.value = Array.isArray(v.intro) ? v.intro.join('\n\n') : (v.intro || '');
   f.highlights.value = Array.isArray(v.highlights) ? v.highlights.join('\n') : (v.highlights || '');
   f.inclus.value = Array.isArray(v.inclus) ? v.inclus.join('\n') : (v.inclus || '');
@@ -2695,7 +2695,7 @@ async function submitForm(e) {
     duration: f.duration.value.trim(),
     pricePrefix: f.pricePrefix.value.trim(),
     eyebrow: f.eyebrow.value.trim(),
-    whatsapp: f.whatsapp.value.trim() || '212614152686',
+    whatsapp: f.whatsapp.value.trim() || '212661181618',
     intro: f.intro.value.trim().split(/\n\n+/).filter(Boolean),
     highlights: f.highlights.value.trim().split(/\n/).filter(Boolean),
     inclus: f.inclus.value.trim().split(/\n/).filter(Boolean),

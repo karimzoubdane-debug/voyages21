@@ -380,7 +380,7 @@ export async function POST(request) {
   // fichier source de la fiche (et rangé avec les médias si le voyage est supprimé).
   if (estWord(kind)) product.sourceUrl = pdfUrl;
   else product.pdfUrl = pdfUrl;
-  product.whatsapp = '212614152686';
+  product.whatsapp = '212661181618';
   if (Array.isArray(body.destinations) && body.destinations.length) product.destinations = body.destinations;
   if (body.groupId) product.groupId = body.groupId;
   rangerOmra(product); // une Omra choisie « Arabie Saoudite » est rangée sous « عمرة »
