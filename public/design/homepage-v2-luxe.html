@@ -3361,7 +3361,7 @@
     <!-- Texte -->
     <div class="hero-content">
 
-      <p class="hero-label" id="heroLabel">Voyages d'Été 2026</p>
+      <p class="hero-label" id="heroLabel" style="display:none"></p>
 
       <h1 class="hero-title" id="heroTitle">Le monde cousu main<br>depuis 2000</h1>
 
@@ -4758,7 +4758,7 @@
       const KEY = '__homepageCover';
       const DEFAULTS = {
         videoUrl: '',
-        label: "Voyages d'Ete 2026",
+        label: '',
         title: "Le monde cousu main\ndepuis 2000",
         subtitle: "L'avenir appartient a ceux qui reservent tot :\ntarifs exclusifs, options garanties.",
         buttonText: "Voir les programmes",
@@ -4788,7 +4788,14 @@
         const button = document.getElementById('heroButton');
         // La video du hero est geree uniquement par initProductHero (pour rester
         // synchronisee avec le prix affiche) : on ne la modifie pas ici.
-        if (label) label.textContent = cfg.label || DEFAULTS.label;
+        // Petit label : vide = rien d'affiché. L'ancien texte par défaut
+        // « Voyages d'Ete 2026 » (saison passée, Karim 11/12/2026) ne s'affiche plus.
+        if (label) {
+          const txt = (cfg.label || '').trim();
+          const vide = !txt || /^voyages d'[eé]t[eé] 2026$/i.test(txt);
+          label.textContent = vide ? '' : txt;
+          label.style.display = vide ? 'none' : '';
+        }
         if (title) {
           const css = fontCss(cfg.fontStyle);
           title.innerHTML = lines(cfg.title || DEFAULTS.title);
