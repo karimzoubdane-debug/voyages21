@@ -99,6 +99,8 @@
             tabWhy: "Le voyage", tabItin: "Itinéraire", tabIncl: "Inclus", tabHotel: "Hébergement", tabMap: "Carte", tabDates: "Dates & prix",
             possibleTrip: "Voyage possible", surDevis: "Sur devis",
             surDevisNote: "Ce voyage est proposé sur mesure. Contactez-nous pour un itinéraire et un tarif personnalisés.",
+            aLaDemande: "À la demande",
+            aLaDemandeNote: "Ce voyage peut être organisé à vos dates. Contactez-nous pour un itinéraire et un tarif personnalisés.",
             pdf: "📎 Télécharger la brochure",
             askText: function (t, l) { return "Bonjour, je suis intéressé(e) par le voyage « " + t + " »" + (l ? " (" + l + ")" : "") + ". Pouvez-vous me faire une proposition ?"; }
         },
@@ -113,6 +115,8 @@
             tabWhy: "الرحلة", tabItin: "البرنامج", tabIncl: "المشمول", tabHotel: "الإقامة", tabMap: "الخريطة", tabDates: "التواريخ",
             possibleTrip: "رحلة ممكنة", surDevis: "حسب الطلب",
             surDevisNote: "هذه الرحلة مقترحة على المقاس. تواصلوا معنا لبرنامج وسعر مخصّصين.",
+            aLaDemande: "حسب الطلب",
+            aLaDemandeNote: "هذه الرحلة مقترحة على المقاس. تواصلوا معنا لبرنامج وسعر مخصّصين.",
             pdf: "📎 تحميل الكتيّب",
             askText: function (t, l) { return "السلام عليكم، أنا مهتمّ برحلة « " + t + " »" + (l ? " (" + l + ")" : "") + ". هل يمكنكم تقديم عرض؟"; }
         }
@@ -403,21 +407,27 @@
         .then(function (manifest) { return finPret.then(function () { return manifest; }); })
         .then(function (manifest) {
             var statusEntry = (manifest.status || {})[slug] || {};
-            // Voyage retiré du site via l'admin, ou prescrit (7 jours après sa date de fin,
-            // Karim 07/11/2026) : fiche indisponible.
+            // Voyage retiré de la vente dans l'admin, ou prescrit (7 jours après sa date de fin) :
+            // la fiche reste visible « À la demande » (Karim, 11/12/2026 : ces voyages montrent ce
+            // que l'agence sait organiser sur demande). Prix, dates et période d'origine masqués,
+            // remplacés par une note ; le bouton de devis reste. Avant : « Voyage indisponible ».
             var prescrit = !!(window.V21Fin && window.V21Fin.prescritInfo(v, statusEntry).aSupprimer);
             if (statusEntry.removed || prescrit) {
-                document.title = "Voyage indisponible — Voyages21";
-                if (app) app.innerHTML = '<div style="max-width:640px;margin:5rem auto;padding:2rem;text-align:center;font-family:\'DM Sans\',system-ui,sans-serif">'
-                    + '<h1 style="font-family:\'Playfair Display\',Georgia,serif;color:#1B3A28;font-style:italic">Voyage indisponible</h1>'
-                    + '<p style="color:#6b6457;line-height:1.5">Ce voyage n\'est plus proposé. Découvrez nos autres destinations sur mesure.</p>'
-                    + '<a href="/" style="display:inline-block;margin-top:1.2rem;background:#1B3A28;color:#fff;padding:.75rem 1.5rem;border-radius:9px;text-decoration:none;font-weight:700">Retour à l\'accueil</a>'
-                    + '</div>';
-                return;
+                var badge = '<span style="display:inline-block;background:#C8A440;color:#152E1F;font-weight:700;font-size:.72rem;letter-spacing:.04em;padding:.2rem .6rem;border-radius:999px;margin-bottom:.45rem">' + L.aLaDemande + '</span>';
+                var cpd = document.querySelector(".cadran-price");
+                if (cpd) cpd.innerHTML = badge + "<br><b>" + L.surDevis + "</b>";
+                var dsd = document.getElementById("dates");
+                if (dsd) dsd.innerHTML = '<h2 class="sec-title">' + L.datesPrices + '</h2><p class="note">' + L.aLaDemandeNote + "</p>";
+                var eb = document.querySelector(".eyebrow");
+                if (eb && v.tag) eb.textContent = v.tag;
+                Array.prototype.forEach.call(document.querySelectorAll(".cadran-row"), function (row) {
+                    var k = row.querySelector(".k");
+                    if (k && /^(p[ée]riode|dates?|validit[ée])$/i.test(k.textContent.trim())) row.parentNode.removeChild(row);
+                });
             }
             // Mode « Sur devis / Voyage possible » : prix masqué (→ Sur devis),
             // section Dates & prix remplacée par une note, bouton devis conservé.
-            if (statusEntry.surDevis) {
+            else if (statusEntry.surDevis) {
                 var cp = document.querySelector(".cadran-price");
                 if (cp) cp.innerHTML = '<span style="display:inline-block;background:#C8A440;color:#152E1F;font-weight:700;font-size:.72rem;letter-spacing:.04em;padding:.2rem .6rem;border-radius:999px;margin-bottom:.45rem">' + L.possibleTrip + '</span><br><b>' + L.surDevis + "</b>";
                 var ds = document.getElementById("dates");
