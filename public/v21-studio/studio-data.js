@@ -114,21 +114,21 @@ window.V21_STUDIO = {
         {
           visuel: "Pyramides de Gizeh & Sphinx (coucher de soleil)",
           accroche: "L'Égypte éternelle, en 5 étoiles. ✨ Au pied des pyramides de Gizeh, là où le temps s'est arrêté depuis 4 500 ans.",
-          legende: "Le Caire & Sharm El Sheikh — 11 jours, hôtels 5★, vols Casablanca inclus. À partir de 19 600 DH/pers. 📲 WhatsApp 0661 24 70 49",
+          legende: "Le Caire & Sharm El Sheikh — 11 jours, hôtels 5★, vols Casablanca inclus. À partir de 19 600 DH/pers. 📲 WhatsApp 0661 18 16 18",
           hashtags: "#Voyages21 #Égypte #LeCaire #Pyramides #VoyageDeLuxe",
           audio: "Musique orientale cinématographique douce (oud + nappes), montée épique sur la révélation des pyramides."
         },
         {
           visuel: "Dîner-croisière sur le Nil au coucher du soleil",
           accroche: "Un dîner sur le Nil, au coucher du soleil. 🌅 Spectacle, musique live et la plus belle des tables, sur le fleuve des pharaons.",
-          legende: "Inclus dans notre circuit Le Caire & Sharm El Sheikh — 5★, vols compris. Dès 19 600 DH/pers · départs juillet→septembre 2026. 📲 0661 24 70 49",
+          legende: "Inclus dans notre circuit Le Caire & Sharm El Sheikh — 5★, vols compris. Dès 19 600 DH/pers · départs juillet→septembre 2026. 📲 0661 18 16 18",
           hashtags: "#Voyages21 #Égypte #CroisièreNil #LeCaire",
           audio: "Ambiance lounge orientale chaleureuse, percussions légères, voix off posée et premium."
         },
         {
           visuel: "Sharm El Sheikh — mer Rouge turquoise & resort 5★",
           accroche: "Après les pharaons, la mer Rouge. 🐠 7 nuits en tout compris dans un resort 5★ face aux récifs de Sharm El Sheikh.",
-          legende: "Culture ET détente : le grand voyage d'Égypte, signé Voyages21. 11 jours, vols inclus, dès 19 600 DH/pers. 📲 0661 24 70 49 · voyages21.com",
+          legende: "Culture ET détente : le grand voyage d'Égypte, signé Voyages21. 11 jours, vols inclus, dès 19 600 DH/pers. 📲 0661 18 16 18 · voyages21.com",
           hashtags: "#Voyages21 #Égypte #SharmElSheikh #MerRouge",
           audio: "Musique fraîche et solaire (deep-house douce), respiration, sons d'eau."
         }
@@ -297,21 +297,21 @@ window.V21_STUDIO = {
         {
           visuel: "Istanbul — Mosquée Bleue & Bosphore au coucher du soleil",
           accroche: "Istanbul, la ville aux deux continents. 🕌 Entre l'appel à la prière et la lumière dorée du Bosphore.",
-          legende: "Séjour à Istanbul — 8 jours, vols Turkish Airlines + croisière sur le Bosphore incluse. Dès 9 700 DH/pers. 📲 0661 24 70 49",
+          legende: "Séjour à Istanbul — 8 jours, vols Turkish Airlines + croisière sur le Bosphore incluse. Dès 9 700 DH/pers. 📲 0661 18 16 18",
           hashtags: "#Voyages21 #Turquie #Istanbul #Bosphore",
           audio: "Cinématique ottoman doux (oud + cordes), montée sur les coupoles."
         },
         {
           visuel: "Antalya / Bodrum — piscine à débordement face à la Méditerranée",
           accroche: "Un peu de ville, beaucoup de mer. 🌊 5 nuits tout compris sur la Riviera turque.",
-          legende: "Istanbul & Antalya — 8 jours, hôtel 5★ tout compris, vols inclus. Dès 16 300 DH/pers. 📲 0661 24 70 49",
+          legende: "Istanbul & Antalya — 8 jours, hôtel 5★ tout compris, vols inclus. Dès 16 300 DH/pers. 📲 0661 18 16 18",
           hashtags: "#Voyages21 #Turquie #Antalya #ToutCompris",
           audio: "Pop électronique arabisante solaire, drop sur le plan piscine."
         },
         {
           visuel: "Transition Istanbul (coupoles) → plage turquoise de Bodrum",
           accroche: "Istanbul le matin, la mer Égée l'après-midi. ✈️ Le meilleur des deux mondes.",
-          legende: "Combinés Istanbul + plage dès 16 300 DH — vols Turkish Airlines inclus. Été 2026, places limitées. 📲 0661 24 70 49 · voyages21.com",
+          legende: "Combinés Istanbul + plage dès 16 300 DH — vols Turkish Airlines inclus. Été 2026, places limitées. 📲 0661 18 16 18 · voyages21.com",
           hashtags: "#Voyages21 #Turquie #Istanbul #Bodrum",
           audio: "Transition au beat (whip), montage culture→mer."
         }
