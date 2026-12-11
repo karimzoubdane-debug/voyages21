@@ -83,8 +83,21 @@
       .filter(Boolean).map(alleger).slice(0, 8);
   }
 
+  // Voyage retiré de la vente dans l'admin, ou prescrit : il reste montré « À la demande »,
+  // sans prix, rangé après les voyages en vente (Karim, 11/12/2026). Seulement les voyages
+  // du catalogue (data.js) : un produit ajouté dans l'admin et retiré reste masqué.
+  function aLaDemande(slug, customData) {
+    if (customData || !all[slug]) return false;
+    var st = statusMap[slug] || {};
+    if (st.removed) return true;
+    var F = window.V21Fin;
+    var v = tripData(slug);
+    return !!(F && v && F.prescritInfo(v, st).aSupprimer);
+  }
+
   function badgeHtml(slug, customData) {
     var st = statusMap[slug];
+    if (aLaDemande(slug, customData)) return '<span class="card-badge card-badge--gold">À la demande</span>';
     if (isSolde(slug, customData)) return '<span class="card-badge card-badge--solde">SOLDÉ</span>';
     if (st && st.surDevis) return '<span class="card-badge card-badge--gold">Voyage possible</span>';
     if (!st || !st.badge) return '';
@@ -93,6 +106,7 @@
   }
 
   function isHidden(slug) {
+    if (aLaDemande(slug, customProducts[slug])) return false;
     var st = statusMap[slug];
     if (st && (st.hidden || st.removed)) return true;
     // Prescrit : 7 jours après sa date de fin, le voyage n'est plus montré (Karim, 07/11/2026)
@@ -148,7 +162,7 @@
       + '<div class="tag">' + esc(v.tag || cfg.title) + '</div>'
       + '<h2 class="title">' + esc(v.title) + '</h2>'
       + (v.duration ? '<div class="meta">' + bidiNum(v.duration) + '</div>' : '')
-      + ((statusMap[slug] && statusMap[slug].surDevis)
+      + ((aLaDemande(slug, customData) || (statusMap[slug] && statusMap[slug].surDevis))
           ? '<div class="card-price">Sur devis</div>'
           : (v.price ? '<div class="card-price">' + bidiNum((v.pricePrefix ? v.pricePrefix + ' ' : '') + v.price) + '</div>' : ''))
       + '<p class="excerpt">' + esc(intro) + '</p>'
@@ -161,6 +175,7 @@
   // sans montant. Chiffres arabes acceptés ; on lit le PREMIER montant (« 13 500 », « 15,900 »,
   // « 8.100 ») pour ne pas coller deux prix d'une fourchette.
   function priceValue(slug, customData) {
+    if (aLaDemande(slug, customData)) return null;
     if (statusMap[slug] && statusMap[slug].surDevis) return null;
     var v = tripData(slug, customData) || {};
     var t = String(v.price || '').replace(/[٠-٩]/g, function (d) { return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); });
@@ -190,7 +205,7 @@
     var extraCustom = extraCustom || [];
     var existingCards = items
       .filter(function (s) { return !isHidden(s); })
-      .map(function (s) { return { slug: s, price: priceValue(s), solde: isSolde(s), html: card(s) }; })
+      .map(function (s) { return { slug: s, price: priceValue(s), solde: isSolde(s) || aLaDemande(s), html: card(s) }; })
       .filter(function (x) { return x.html; });
 
     var customCards = extraCustom
