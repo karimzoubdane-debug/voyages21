@@ -142,6 +142,8 @@ export async function PUT(request) {
   const id = String(body.id || '').slice(0, 200);
   const c = String(body.c || '');
   const n = String(body.n || '').slice(0, 2000);
+  // Rang de priorité dans « À traiter aujourd'hui » (flèches ↑ ↓), seulement pour ce choix.
+  const o = c === 'jour' && Number.isInteger(body.o) && body.o >= 0 && body.o < 10000 ? body.o : undefined;
   if (!id || !CHOIX.has(c)) {
     return NextResponse.json({ ok: false, error: 'demande invalide' }, { status: 400, headers: noStore });
   }
@@ -151,7 +153,7 @@ export async function PUT(request) {
     return NextResponse.json({ ok: false, error: 'lecture impossible, rien enregistré' }, { status: 503, headers: noStore });
   }
   if (!c && !n) delete choix[id];
-  else choix[id] = { c, n, at: new Date().toISOString() };
+  else choix[id] = { c, n, ...(o !== undefined ? { o } : {}), at: new Date().toISOString() };
   await writeJson(FICHIER, chiffrer(choix));
   return NextResponse.json({ ok: true }, { headers: noStore });
 }

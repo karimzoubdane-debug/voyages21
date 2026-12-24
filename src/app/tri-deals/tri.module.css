@@ -34,3 +34,7 @@
 .err{color:#b3261e}
 .jour{background:#e6f5c8;border-radius:12px;padding:4px 12px 10px;margin-top:16px}
 .jour h2{margin-top:12px}
+.prio{display:inline-flex;align-items:center;gap:6px}
+.prio b{min-width:24px;text-align:center;color:var(--g);font-size:18px}
+.prio button{width:44px;height:40px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:18px;cursor:pointer}
+.prio button:disabled{opacity:.35;cursor:default}

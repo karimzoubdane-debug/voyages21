@@ -61,7 +61,7 @@ export default function TriClient() {
   function enregistrer(id, v) {
     file.current = file.current.then(async () => {
       try {
-        const r = await fetch(API, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id, c: v.c || '', n: v.n || '' }) });
+        const r = await fetch(API, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id, c: v.c || '', n: v.n || '', ...(Number.isInteger(v.o) ? { o: v.o } : {}) }) });
         if (r.status === 401) { setEtat('login'); return; }
         const j = await r.json().catch(() => ({}));
         setMsg(j.ok ? 'Enregistré.' : 'Pas enregistré : ' + (j.error || 'erreur'));
@@ -69,9 +69,28 @@ export default function TriClient() {
     });
   }
 
+  // Ordre de priorité de « À traiter aujourd'hui » : rang o croissant, sans rang à la fin.
+  const rang = (o) => (Number.isInteger(choix[o.i]?.o) ? choix[o.i].o : 1e9);
+  const parPriorite = (g) => g.map((o, k) => [o, k]).sort((a, b) => rang(a[0]) - rang(b[0]) || a[1] - b[1]).map((x) => x[0]);
+
+  // Monte (-1) ou descend (+1) une ligne : on renumérote toute la section et on
+  // n'enregistre que les lignes dont le rang change.
+  function deplacer(liste, idx, sens) {
+    const j = idx + sens;
+    if (j < 0 || j >= liste.length) return;
+    const ordre = liste.slice();
+    [ordre[idx], ordre[j]] = [ordre[j], ordre[idx]];
+    const nouv = { ...choix };
+    ordre.forEach((o, k) => {
+      if (nouv[o.i]?.o !== k) { nouv[o.i] = { ...(nouv[o.i] || {}), o: k }; enregistrer(o.i, nouv[o.i]); }
+    });
+    setChoix(nouv);
+  }
+
   function choisir(id, c) {
     const v = { ...(choix[id] || {}) };
     v.c = v.c === c ? '' : c;
+    if (v.c !== 'jour') delete v.o;
     setChoix({ ...choix, [id]: v });
     enregistrer(id, v);
   }
@@ -90,7 +109,7 @@ export default function TriClient() {
   }, [lignes, choix]);
 
   async function pdf() {
-    const g0 = ORD.map((c) => [c, lignes.filter((o) => choix[o.i]?.c === c)]).filter(([, g]) => g.length);
+    const g0 = ORD.map((c) => { const g = lignes.filter((o) => choix[o.i]?.c === c); return [c, c === 'jour' ? parPriorite(g) : g]; }).filter(([, g]) => g.length);
     if (!g0.length) return setMsg("Aucun choix pour l'instant : rien à mettre dans le PDF.");
     try {
       await charger('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
@@ -177,18 +196,26 @@ export default function TriClient() {
           // pour que l'équipe les voie d'abord ; décochées, elles retournent dans leur section.
           const tete = k === 'jour-tete';
           if (fs && fs !== k && !tete) return null;
-          const g = lignes.filter((o) => (tete ? choix[o.i]?.c === 'jour' && (!fs || o.s === fs) : o.s === k && choix[o.i]?.c !== 'jour') &&
+          const g0 = lignes.filter((o) => (tete ? choix[o.i]?.c === 'jour' && (!fs || o.s === fs) : o.s === k && choix[o.i]?.c !== 'jour') &&
             (!ql || o.t.toLowerCase().includes(ql)) &&
             (!fc || (fc === '-' ? !choix[o.i]?.c : choix[o.i]?.c === fc)));
+          const g = tete ? parPriorite(g0) : g0;
           if (!g.length) return null;
           return (
             <section key={k} className={tete ? s.jour : ''}>
               <h2>{l} — {g.length}</h2>
-              {g.map((o) => {
+              {g.map((o, idx) => {
                 const v = choix[o.i] || {};
                 return (
                   <div key={o.i} className={s.row + (v.c ? ' ' + s.on : '') + (v.c === 'urgent' ? ' ' + s.urg : '')}>
                     <div className={s.top}>
+                      {tete && (
+                        <span className={s.prio}>
+                          <b>{idx + 1}</b>
+                          <button type="button" aria-label="Monter" disabled={idx === 0} onClick={() => deplacer(g, idx, -1)}>↑</button>
+                          <button type="button" aria-label="Descendre" disabled={idx === g.length - 1} onClick={() => deplacer(g, idx, 1)}>↓</button>
+                        </span>
+                      )}
                       <span className={s.t}>{o.t}</span>
                       <span className={s.m}>
                         Arrivée : {o.a ? fr(o.a) : 'non remplie'} · Reçu : {o.r ? fr(o.r) : '—'}{o.p ? ' · ' + o.p : ''} · <a href={'https://crm.moroccovoyages21.com/#deal=' + encodeURIComponent(o.i)} target="_blank" rel="noreferrer">Fiche CRM</a>
