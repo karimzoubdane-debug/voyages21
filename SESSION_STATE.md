@@ -4,7 +4,7 @@
 ## DERNIERE SESSION (24/12/2026)
 - Page interne « Tri des deals » (`/tri-deals`), branche `claude/gracious-babbage-xbpjk5`, PR brouillon.
 - Fichiers : `src/app/tri-deals/*`, `src/app/api/tri-deals/route.js`, `src/components/SiteChrome.jsx`.
-- À faire par Karim avant essai : variables Vercel `TRI_DEALS_MOT_DE_PASSE` et `TRI_DEALS_EXCLURE`.
+- Variable Vercel `TRI_DEALS_MOT_DE_PASSE` posée par Karim le 24/12/2026. `TRI_DEALS_EXCLURE` facultative, non posée (Karim : tous les deals restent dans la liste).
 - Prochaine étape : vérifier l'enregistrement sur l'adresse d'essai Vercel, puis attendre le « fusionne » de Karim.
 
 ## SESSION PRÉCÉDENTE
