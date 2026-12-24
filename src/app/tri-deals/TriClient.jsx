@@ -172,13 +172,17 @@ export default function TriClient() {
         <div className={s.msg}>{msg}</div>
       </div></div>
       <div className={s.w + ' ' + s.list}>
-        {SEC.map(([k, l]) => {
-          if (fs && fs !== k) return null;
-          const g = lignes.filter((o) => o.s === k && (!ql || o.t.toLowerCase().includes(ql)) &&
+        {[['jour-tete', "À traiter aujourd'hui"], ...SEC].map(([k, l]) => {
+          // Les lignes cochées « À traiter aujourd'hui » sont regroupées tout en haut,
+          // pour que l'équipe les voie d'abord ; décochées, elles retournent dans leur section.
+          const tete = k === 'jour-tete';
+          if (fs && fs !== k && !tete) return null;
+          const g = lignes.filter((o) => (tete ? choix[o.i]?.c === 'jour' && (!fs || o.s === fs) : o.s === k && choix[o.i]?.c !== 'jour') &&
+            (!ql || o.t.toLowerCase().includes(ql)) &&
             (!fc || (fc === '-' ? !choix[o.i]?.c : choix[o.i]?.c === fc)));
           if (!g.length) return null;
           return (
-            <section key={k}>
+            <section key={k} className={tete ? s.jour : ''}>
               <h2>{l} — {g.length}</h2>
               {g.map((o) => {
                 const v = choix[o.i] || {};

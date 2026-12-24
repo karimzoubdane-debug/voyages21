@@ -32,3 +32,5 @@
 .login h1{font:700 36px/1.1 'Playfair Display',serif;color:var(--g);margin:0 0 10px}
 .login input{font-size:16px;padding:10px;border:1px solid var(--line);border-radius:8px;min-height:44px}
 .err{color:#b3261e}
+.jour{background:#e6f5c8;border-radius:12px;padding:4px 12px 10px;margin-top:16px}
+.jour h2{margin-top:12px}
