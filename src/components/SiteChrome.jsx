@@ -16,7 +16,8 @@ export default function SiteChrome({ children }) {
     pathname === '/admin' ||
     pathname.startsWith('/admin/') ||
     pathname === '/avis-affiche' ||
-    pathname === '/avis-guide';
+    pathname === '/avis-guide' ||
+    pathname === '/tri-deals';
 
   if (bare) {
     return <main>{children}</main>;

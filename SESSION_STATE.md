@@ -1,7 +1,13 @@
 # SESSION STATE — Voyages21 Site Web
 <!-- Cowork met à jour ce fichier OBLIGATOIREMENT avant fin de session ou limite de tokens -->
 
-## DERNIERE SESSION
+## DERNIERE SESSION (24/12/2026)
+- Page interne « Tri des deals » (`/tri-deals`), branche `claude/gracious-babbage-xbpjk5`, PR brouillon.
+- Fichiers : `src/app/tri-deals/*`, `src/app/api/tri-deals/route.js`, `src/components/SiteChrome.jsx`.
+- À faire par Karim avant essai : variables Vercel `TRI_DEALS_MOT_DE_PASSE` et `TRI_DEALS_EXCLURE`.
+- Prochaine étape : vérifier l'enregistrement sur l'adresse d'essai Vercel, puis attendre le « fusionne » de Karim.
+
+## SESSION PRÉCÉDENTE
 - **Date :** 2026-04-19
 - **Agent :** Karim (setup initial)
 - **Duree estimee :** N/A
