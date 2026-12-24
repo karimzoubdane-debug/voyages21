@@ -26,6 +26,13 @@ function charger(src) {
   });
 }
 
+// Couleurs du tableau des deals du CRM (v21-prospection, assets/deals-vue.js, Karim 23/12/2026) : le statut l'emporte
+// sur la phase ; sans statut ni phase connus, pas de pastille (rien n'est deviné).
+const COUL = { recu: '#4FC8DD', traitement: '#F4D03F', envoye: '#F7B48C', gagne: '#58B56E', reporte: '#5E615C' };
+const PAR_STATUT = { 'Sans suite': 'reporte', 'Gagné': 'gagne', 'Accroché': 'traitement' };
+const PAR_PHASE = { 'Reçu': 'recu', 'Précisions': 'traitement', 'Traitement': 'traitement', 'Validation Karim': 'traitement', 'Chez le client': 'envoye', 'Conclu': 'gagne' };
+const couleurCRM = (o) => PAR_STATUT[(o.u || '').trim()] || PAR_PHASE[(o.p || '').trim()] || '';
+
 export default function TriClient() {
   const [etat, setEtat] = useState('chargement'); // chargement | login | pret | erreur
   const [err, setErr] = useState('');
@@ -218,7 +225,8 @@ export default function TriClient() {
                       )}
                       <span className={s.t}>{o.t}</span>
                       <span className={s.m}>
-                        Arrivée : {o.a ? fr(o.a) : 'non remplie'} · Reçu : {o.r ? fr(o.r) : '—'}{o.p ? ' · ' + o.p : ''} · <a href={'https://crm.moroccovoyages21.com/#deal=' + encodeURIComponent(o.i)} target="_blank" rel="noreferrer">Fiche CRM</a>
+                        {(() => { const k = couleurCRM(o), u = (o.u || '').trim(), ph = (o.p || '').trim(); return k ? <span className={s.crm} style={{ background: COUL[k], color: k === 'reporte' ? '#fff' : '#1d211e' }}>{PAR_STATUT[u] ? u : ph}</span> : null; })()}
+                        Arrivée : {o.a ? fr(o.a) : 'non remplie'} · Reçu : {o.r ? fr(o.r) : '—'}{!couleurCRM(o) && o.p ? ' · ' + o.p : ''} · <a href={'https://crm.moroccovoyages21.com/#deal=' + encodeURIComponent(o.i)} target="_blank" rel="noreferrer">Fiche CRM</a>
                         {o.d && <> · <a href={'https://devis.voyages21.com/#devis=' + encodeURIComponent(o.d)} target="_blank" rel="noreferrer">Devis</a></>}
                       </span>
                     </div>

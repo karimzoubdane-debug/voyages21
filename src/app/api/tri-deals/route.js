@@ -123,7 +123,7 @@ export async function GET(request) {
     lignes.push({
       i: String(d.id), t: titre(d.titre), s,
       a: d.date_prestation || '', r: String(rec).slice(0, 10),
-      p: d.phase || '', d: d.devis_appli_id || '',
+      p: d.phase || '', u: d.statut || '', d: d.devis_appli_id || '',
     });
   }
   // Datés d'abord (arrivée la plus proche), puis les autres (réception la plus ancienne).
