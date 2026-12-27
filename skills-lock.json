@@ -1,41 +1,47 @@
 {
-  "version": 1,
   "skills": {
     "cadre": {
-      "source": "naiersaidane/claude-mastery",
-      "sourceType": "github",
+      "commit": "ba810b1f6b0014706896c27dac8ebfe7fcea88fc",
+      "computedHash": "30adb5984dfce5b71b410732bc3297b9c7895a5225e7dc214e87171f282acf21",
       "skillPath": "skills/cadre/SKILL.md",
-      "computedHash": "9f189d7914678f3c841b93bcfb0356fb6ff98ab8a4b82053187d3ee0716b33b1"
+      "source": "naiersaidane/claude-mastery",
+      "sourceType": "github"
     },
     "design": {
-      "source": "naiersaidane/claude-mastery",
-      "sourceType": "github",
+      "commit": "ba810b1f6b0014706896c27dac8ebfe7fcea88fc",
+      "computedHash": "9d12fa5fe42f4512b2a22210a3843229df90492727a45100bba45cc5faa54738",
       "skillPath": "skills/design/SKILL.md",
-      "computedHash": "ef43ddc50d50d9310f1dca99931db1c527b364c61760476d0c5b89a6af0b1489"
+      "source": "naiersaidane/claude-mastery",
+      "sourceType": "github"
     },
     "illustre": {
-      "source": "naiersaidane/claude-mastery",
-      "sourceType": "github",
+      "commit": "ba810b1f6b0014706896c27dac8ebfe7fcea88fc",
+      "computedHash": "ca4d05f8d3360a9bba21d36336e9195a9470852aaec7301ff2646f0fe29d33a9",
       "skillPath": "skills/illustre/SKILL.md",
-      "computedHash": "aa69a6ea7796e86c02bfa496416a92cde1a7f5ffffc03aca71d09e85afbf0a3b"
+      "source": "naiersaidane/claude-mastery",
+      "sourceType": "github"
     },
     "interroge": {
-      "source": "naiersaidane/claude-mastery",
-      "sourceType": "github",
+      "commit": "ba810b1f6b0014706896c27dac8ebfe7fcea88fc",
+      "computedHash": "4abc604f66a3b2e95da56aa96702fc8302579340155425158805e46b947a224f",
       "skillPath": "skills/interroge/SKILL.md",
-      "computedHash": "12c332641464978304baaa96768e5fbef13cb601aa1df5fc116d74934c140f86"
+      "source": "naiersaidane/claude-mastery",
+      "sourceType": "github"
     },
     "investigue": {
-      "source": "naiersaidane/claude-mastery",
-      "sourceType": "github",
+      "commit": "ba810b1f6b0014706896c27dac8ebfe7fcea88fc",
+      "computedHash": "c90f3acbf1680aeca4881a83babbe9954babb3d83e774b6351088d98a4bac2b0",
       "skillPath": "skills/investigue/SKILL.md",
-      "computedHash": "133838f334abfcba040d7063250a42f2a5951e24f93a145cd541fc1a3335b58d"
+      "source": "naiersaidane/claude-mastery",
+      "sourceType": "github"
     },
     "planifie": {
-      "source": "naiersaidane/claude-mastery",
-      "sourceType": "github",
+      "commit": "ba810b1f6b0014706896c27dac8ebfe7fcea88fc",
+      "computedHash": "d35acf1d903c67fd6ddf691df2b98b5d4da0c1fbf208a82d41d658a9aab8c32d",
       "skillPath": "skills/planifie/SKILL.md",
-      "computedHash": "668c33dec36e0c4bada68d3353fb49429edbb979579c01015b861db500de4968"
+      "source": "naiersaidane/claude-mastery",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
