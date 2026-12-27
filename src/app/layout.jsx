@@ -5,18 +5,17 @@ import Script from 'next/script'
 
 export const metadata = {
   metadataBase: new URL('https://www.voyages21.com'),
-  title: 'Voyages21 — Le Maroc Cousu Main depuis 2000',
-  description: 'Agence de voyages sur mesure au Maroc. Circuits classiques, Raid 4x4, Moto Expédition, Experiences. Depuis Marrakech, depuis 2000.',
-  keywords: 'voyage maroc, circuit maroc, raid 4x4 maroc, moto expedition maroc, agence voyage marrakech, maroc sur mesure',
+  title: 'Voyages21 — Agence de voyages à Marrakech depuis 2000',
+  description: 'Agence de voyages à Marrakech depuis 2000 : voyages à l’étranger, Omra, Hajj et voyages sur mesure au Maroc.',
+  keywords: 'agence de voyages Marrakech, voyages à l’étranger, Omra Maroc, Hajj Maroc, circuits Maroc',
   // Canonique relative : chaque page se déclare elle-même (./ = l'adresse de la page).
   // Avec '/', toutes les pages (mice, marhaba, partenaires, contact…) se déclaraient
   // copies de l'accueil et Google ne les indexait pas — relevé de l'audit 212 (07/10/2026),
   // vérifié en ligne le 08/11/2026.
   alternates: { canonical: './' },
   openGraph: {
-    title: 'Voyages21 — Le Maroc Cousu Main',
-    description: 'Circuits, Raids 4x4, Moto Expédition et Expériences au Maroc sur mesure.',
-    url: 'https://www.voyages21.com',
+    title: 'Voyages21 — Agence de voyages à Marrakech',
+    description: 'Voyages à l’étranger, Omra, Hajj et voyages sur mesure au Maroc.',
     siteName: 'Voyages21',
     locale: 'fr_FR',
     type: 'website',
@@ -25,14 +24,14 @@ export const metadata = {
         url: '/logo-voyages21.png',
         width: 512,
         height: 512,
-        alt: 'Voyages21 — Agence de voyages sur mesure au Maroc',
+        alt: 'Voyages21 — Agence de voyages à Marrakech',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Voyages21 — Le Maroc Cousu Main',
-    description: 'Circuits, Raids 4x4, Moto Expédition et Expériences au Maroc sur mesure.',
+    title: 'Voyages21 — Agence de voyages à Marrakech',
+    description: 'Voyages à l’étranger, Omra, Hajj et voyages sur mesure au Maroc.',
     images: ['/logo-voyages21.png'],
   },
 }
@@ -42,7 +41,7 @@ const organizationJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'TravelAgency',
   name: 'Voyages21',
-  description: 'Agence de voyages (DMC) sur mesure au Maroc depuis 2000 : circuits classiques, Raid 4x4, Moto Expédition, MICE et expériences.',
+  description: 'Agence de voyages à Marrakech depuis 2000 : voyages à l’étranger, Omra, Hajj et voyages sur mesure au Maroc.',
   url: 'https://www.voyages21.com',
   logo: 'https://www.voyages21.com/logo-voyages21.png',
   image: 'https://www.voyages21.com/logo-voyages21.png',
