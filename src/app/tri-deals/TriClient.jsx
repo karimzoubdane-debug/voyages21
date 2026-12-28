@@ -223,11 +223,13 @@ export default function TriClient() {
                           <button type="button" aria-label="Descendre" disabled={idx === g.length - 1} onClick={() => deplacer(g, idx, 1)}>↓</button>
                         </span>
                       )}
+                      {o.d
+                        ? <a className={s.dv} href={'https://devis.voyages21.com/#devis=' + encodeURIComponent(o.d)} target="_blank" rel="noreferrer">Devis</a>
+                        : <span className={s.dv + ' ' + s.dvNon} title="Ce deal n'a pas encore de devis dans l'appli devis">Pas encore de devis</span>}
                       <span className={s.t}>{o.t}</span>
                       <span className={s.m}>
                         {(() => { const k = couleurCRM(o), u = (o.u || '').trim(), ph = (o.p || '').trim(); return k ? <span className={s.crm} style={{ background: COUL[k], color: k === 'reporte' ? '#fff' : '#1d211e' }}>{PAR_STATUT[u] ? u : ph}</span> : null; })()}
                         Arrivée : {o.a ? fr(o.a) : 'non remplie'} · Reçu : {o.r ? fr(o.r) : '—'}{!couleurCRM(o) && o.p ? ' · ' + o.p : ''} · <a href={'https://crm.moroccovoyages21.com/#deal=' + encodeURIComponent(o.i)} target="_blank" rel="noreferrer">Fiche CRM</a>
-                        {o.d && <> · <a href={'https://devis.voyages21.com/#devis=' + encodeURIComponent(o.d)} target="_blank" rel="noreferrer">Devis</a></>}
                       </span>
                     </div>
                     <div className={s.ch}>
