@@ -84,6 +84,34 @@ function section(d) {
   return 'attente';
 }
 
+// Itinéraire lu dans le devis de l'appli : chaque jour non final = une nuit dans la
+// dernière ville de son parcours (« Marrakech › … › Ouarzazate » → Ouarzazate) ;
+// jours voisins de même ville regroupés. Rien n'est déduit du texte du client.
+// null = devis non lu (appli muette ou illisible) ; '' = devis sans jours.
+const DEVIS = 'https://crm.moroccovoyages21.com/api/devis-appli?id=';
+async function itineraire(id) {
+  try {
+    const r = await fetch(DEVIS + encodeURIComponent(id), { cache: 'no-store', signal: AbortSignal.timeout(8000) });
+    if (!r.ok) return null;
+    const jours = ((await r.json()).devis || {}).jours || [];
+    const etapes = [];
+    for (const j of jours) {
+      if (j.dernier) continue;
+      const v = String(j.ville || '').split('›').pop().trim();
+      if (!v) continue;
+      const der = etapes[etapes.length - 1];
+      if (der && der.v === v) der.n += 1; else etapes.push({ v, n: 1 });
+    }
+    return etapes.map((e) => e.v + ' (' + e.n + (e.n > 1 ? ' nuits' : ' nuit') + ')').join(' · ');
+  } catch { return null; }
+}
+
+// Descriptif : le résumé de la fiche CRM, sinon le début de la demande du client.
+function descriptif(d) {
+  const t = String(d.resume || d.demande_exacte || '').replace(/\s+/g, ' ').trim();
+  return t.length > 700 ? t.slice(0, 700) + '…' : t;
+}
+
 function titre(t) {
   return String(t || '').replace(/^(Particulier|B2B|URGENT) — /, '').slice(0, 120);
 }
@@ -124,8 +152,10 @@ export async function GET(request) {
       i: String(d.id), t: titre(d.titre), s,
       a: d.date_prestation || '', r: String(rec).slice(0, 10),
       p: d.phase || '', u: d.statut || '', d: d.devis_appli_id || '',
+      x: descriptif(d), it: '',
     });
   }
+  await Promise.all(lignes.filter((l) => l.d).map(async (l) => { l.it = await itineraire(l.d); }));
   // Datés d'abord (arrivée la plus proche), puis les autres (réception la plus ancienne).
   lignes.sort((x, y) => (x.a === '') - (y.a === '') || String(x.a || x.r).localeCompare(String(y.a || y.r)));
   let choix;

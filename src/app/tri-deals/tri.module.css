@@ -43,3 +43,9 @@
 .dv{display:inline-block;padding:3px 12px;border-radius:8px;background:#C8A440;color:#1B3A28;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap}
 .dv:hover{filter:brightness(1.08)}
 .dvNon{background:#e4e1da;color:#7a776f;font-weight:600;cursor:default}
+
+/* Itinéraire (ville et nuits, lu dans le devis) et descriptif de la demande (Karim, 28/12/2026). */
+.it{font-size:13px;color:#1B3A28;font-weight:600;margin:4px 0 2px}
+.dx{font-size:13px;color:#4a4a44;margin:2px 0 6px}
+.dx summary{cursor:pointer;color:#9C4526;font-weight:600}
+.dx p{margin:4px 0 0;line-height:1.45;white-space:pre-wrap}

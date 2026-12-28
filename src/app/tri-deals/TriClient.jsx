@@ -232,6 +232,8 @@ export default function TriClient() {
                         Arrivée : {o.a ? fr(o.a) : 'non remplie'} · Reçu : {o.r ? fr(o.r) : '—'}{!couleurCRM(o) && o.p ? ' · ' + o.p : ''} · <a href={'https://crm.moroccovoyages21.com/#deal=' + encodeURIComponent(o.i)} target="_blank" rel="noreferrer">Fiche CRM</a>
                       </span>
                     </div>
+                    <div className={s.it}>Itinéraire : {o.it || (!o.d ? 'pas encore de devis' : o.it === null ? 'devis non lu (réessayer plus tard)' : 'pas encore de jours dans le devis')}</div>
+                    {o.x && <details className={s.dx}><summary>Demande du client</summary><p>{o.x}</p></details>}
                     <div className={s.ch}>
                       {CH.map(([c, lc]) => (
                         <button key={c} type="button" className={c === 'urgent' ? s.u : ''} aria-pressed={v.c === c} onClick={() => choisir(o.i, c)}>{lc}</button>
