@@ -50,18 +50,14 @@ function listVoyagesPages() {
 }
 
 export default async function sitemap() {
-  const now = new Date()
-
   const appEntries = APP_ROUTES.map((r) => ({
     url: `${SITE_URL}${r.path}`,
-    lastModified: now,
     changeFrequency: r.changeFrequency,
     priority: r.priority,
   }))
 
   const voyagesEntries = listVoyagesPages().map((p) => ({
     url: `${SITE_URL}${p}`,
-    lastModified: now,
     changeFrequency: 'monthly',
     priority: 0.7,
   }))
@@ -71,7 +67,6 @@ export default async function sitemap() {
   try {
     omraEntries = programmesOmra(await lireCatalogue()).map((p) => ({
       url: `${SITE_URL}/omra/${p.slug}`,
-      lastModified: now,
       changeFrequency: 'weekly',
       priority: 0.8,
     }))

@@ -11,6 +11,12 @@ export const metadata = {
   alternates: { canonical: '/omra' },
 };
 
+const faq = [
+  { q: 'Où consulter les programmes Omra au départ du Maroc ?', a: 'Sur cette page : chaque programme disponible possède une fiche avec les informations publiées sur les dates, les vols, les hôtels et les prix.' },
+  { q: 'Dans quelle monnaie les prix Omra sont-ils affichés ?', a: 'Les prix des programmes Voyages21 sont affichés en dirhams marocains (MAD).' },
+  { q: 'Où consulter le programme Hajj 2027 ?', a: 'Le programme Hajj 2027 dispose d’une page dédiée accessible depuis cette page.' },
+];
+
 export default async function OmraIndex() {
   const programmes = programmesOmra(await lireCatalogue());
   const jsonLd = {
@@ -21,9 +27,11 @@ export default async function OmraIndex() {
       '@type': 'ListItem', position: i + 1, name: titreFr(p.produit), url: `https://www.voyages21.com/omra/${p.slug}`,
     })),
   };
+  const faqJsonLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <section className={s.hero}>
         <div className={s.wrap}>
           <p className={s.eyebrow}>Omra · Hajj · Voyages21</p>
@@ -55,6 +63,10 @@ export default async function OmraIndex() {
         ) : (
           <p className={s.vide}>Les programmes Omra sont momentanément indisponibles. Retrouvez-les sur la page <a href="/voyages/destinations/omra.html">Omra &amp; Hajj</a>.</p>
         )}
+        <section aria-label="Questions fréquentes Omra">
+          <h2>Questions fréquentes</h2>
+          {faq.map(({ q, a }) => <div key={q}><h3>{q}</h3><p>{a}</p></div>)}
+        </section>
         <div className={s.actions}>
           <a className={s.btn} href="/voyages/destinations/omra.html">La page Omra &amp; Hajj</a>
           <a className={s.btn} href="/voyages/destinations/hajj-2027.html">Le Hajj 2027</a>
