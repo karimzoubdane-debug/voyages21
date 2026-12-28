@@ -112,6 +112,15 @@ function descriptif(d) {
   return t.length > 700 ? t.slice(0, 700) + '…' : t;
 }
 
+// Demandes de prix de transport envoyées par e-mail aux transporteurs : champ
+// transport_demandes de la fiche CRM ([{transporteur, date}]), écrit par la discussion
+// du deal après chaque envoi. Rien n'est déduit : sans ce champ, la page n'affiche rien.
+function demandesTransport(d) {
+  const l = Array.isArray(d.transport_demandes) ? d.transport_demandes : [];
+  return l.map((x) => ({ n: String(x.transporteur || '').slice(0, 60), dt: String(x.date || '').slice(0, 10) }))
+    .filter((x) => x.n).slice(0, 12);
+}
+
 function titre(t) {
   return String(t || '').replace(/^(Particulier|B2B|URGENT) — /, '').slice(0, 120);
 }
@@ -152,7 +161,7 @@ export async function GET(request) {
       i: String(d.id), t: titre(d.titre), s,
       a: d.date_prestation || '', r: String(rec).slice(0, 10),
       p: d.phase || '', u: d.statut || '', d: d.devis_appli_id || '',
-      x: descriptif(d), it: '',
+      x: descriptif(d), it: '', tr: demandesTransport(d),
     });
   }
   await Promise.all(lignes.filter((l) => l.d).map(async (l) => { l.it = await itineraire(l.d); }));

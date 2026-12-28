@@ -49,3 +49,7 @@
 .dx{font-size:13px;color:#4a4a44;margin:2px 0 6px}
 .dx summary{cursor:pointer;color:#9C4526;font-weight:600}
 .dx p{margin:4px 0 0;line-height:1.45;white-space:pre-wrap}
+
+/* Demandes de transport envoyées aux transporteurs, en clignotant (Karim, 28/12/2026). */
+@keyframes clignote{0%,100%{opacity:1}50%{opacity:.25}}
+.tr{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:#C15E38;border-radius:8px;padding:3px 10px;margin:2px 0 4px;animation:clignote 1.2s ease-in-out infinite}

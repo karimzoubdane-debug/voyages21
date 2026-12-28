@@ -233,6 +233,9 @@ export default function TriClient() {
                       </span>
                     </div>
                     <div className={s.it}>Itinéraire : {o.it || (!o.d ? 'pas encore de devis' : o.it === null ? 'devis non lu (réessayer plus tard)' : 'pas encore de jours dans le devis')}</div>
+                    {o.tr && o.tr.length > 0 && (
+                      <div className={s.tr}>Demandes transport envoyées par e-mail ({o.tr.length}) : {o.tr.map((x) => x.n + (x.dt ? ' (' + fr(x.dt) + ')' : '')).join(' · ')}</div>
+                    )}
                     {o.x && <details className={s.dx}><summary>Demande du client</summary><p>{o.x}</p></details>}
                     <div className={s.ch}>
                       {CH.map(([c, lc]) => (
