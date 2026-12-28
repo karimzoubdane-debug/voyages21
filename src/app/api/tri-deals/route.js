@@ -112,13 +112,25 @@ function descriptif(d) {
   return t.length > 700 ? t.slice(0, 700) + '…' : t;
 }
 
-// Demandes de prix de transport envoyées par e-mail aux transporteurs : champ
-// transport_demandes de la fiche CRM ([{transporteur, date}]), écrit par la discussion
-// du deal après chaque envoi. Rien n'est déduit : sans ce champ, la page n'affiche rien.
+// E-mails envoyés aux transporteurs du Drive : lus dans les échanges « envoyé » de la
+// fiche CRM, où chaque discussion note ses envois. Un transporteur est compté s'il est
+// nommé dans un échange envoyé ; on garde la date du premier. Rien n'est déduit d'ailleurs.
+// (Le CRM ne garde pas de champ inconnu : un champ transport_demandes y disparaît.)
+const TRANSPORTEURS = [
+  ['Spingo Rent Car', /spingo/i], ['Transport Ouhaddou', /ouhaddou/i],
+  ['Ideal Tours Marrakech', /ideal\s*tours/i], ["R'tours Morocco", /r\s*['’]\s*tours|rtours/i],
+  ['Transport Najmeddine', /najmeddine/i], ['Bouquet Tours', /bouquet\s*tours/i],
+];
 function demandesTransport(d) {
-  const l = Array.isArray(d.transport_demandes) ? d.transport_demandes : [];
-  return l.map((x) => ({ n: String(x.transporteur || '').slice(0, 60), dt: String(x.date || '').slice(0, 10) }))
-    .filter((x) => x.n).slice(0, 12);
+  const vus = new Map();
+  for (const e of Array.isArray(d.echanges) ? d.echanges : []) {
+    if (!e || e.sens !== 'envoyé') continue;
+    const t = String(e.texte || ''), dt = String(e.date || '').slice(0, 10);
+    for (const [n, re] of TRANSPORTEURS) {
+      if (re.test(t) && (!vus.has(n) || (dt && dt < vus.get(n)))) vus.set(n, dt);
+    }
+  }
+  return TRANSPORTEURS.filter(([n]) => vus.has(n)).map(([n]) => ({ n, dt: vus.get(n) }));
 }
 
 function titre(t) {
